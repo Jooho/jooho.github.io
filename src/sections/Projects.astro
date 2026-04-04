@@ -1,0 +1,25 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import projects from '../data/projects.json';
+
+const featured = projects.filter((p) => p.featured);
+---
+
+<section id="projects" class="px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-3xl font-semibold text-text">Featured Projects</h2>
+    <p class="mt-2 text-text-secondary">Some of the projects I've worked on.</p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {featured.map((project) => (
+        <ProjectCard
+          title={project.title}
+          description={project.description}
+          tags={project.tags}
+          github={project.github}
+          demo={project.demo}
+        />
+      ))}
+    </div>
+  </div>
+</section>

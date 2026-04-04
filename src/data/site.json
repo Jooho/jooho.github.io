@@ -1,0 +1,19 @@
+{
+  "name": "Jooho Lee",
+  "title": "Jooho Lee — AI Tech Lead for Model Serving at Red Hat OpenShift AI",
+  "description": "AI Tech Lead for Model Serving at Red Hat OpenShift AI. KServe maintainer, KubeCon speaker. Based in Canada.",
+  "url": "https://jooho.github.io",
+  "author": {
+    "name": "Jooho Lee",
+    "role": "AI Tech Lead for Model Serving",
+    "tagline": "KServe maintainer · Red Hat OpenShift AI",
+    "email": "ljhiyh@gmail.com",
+    "photo": "/images/profile.png",
+    "bio": "AI Tech Lead for Model Serving at Red Hat OpenShift AI, based in Canada. Over 13 years at Red Hat, progressing from technical support to consulting to engineering. Now leading AI/ML model serving with KServe on Kubernetes. KServe maintainer since October 2025. Co-presented 'Evolving KServe' at KubeCon + CloudNativeCon Europe 2026. Bachelor's degree in Computer Science from Yonsei University. Holds a US patent in smart card payment systems."
+  },
+  "social": {
+    "github": "https://github.com/Jooho",
+    "linkedin": "https://linkedin.com/in/jooho"
+  },
+  "resumeUrl": "/resume.pdf"
+}

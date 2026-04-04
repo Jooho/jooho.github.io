@@ -1,0 +1,30 @@
+# build
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# bkit state (local only)
+.bkit/
+
+# PDCA docs (local only)
+docs/
+
+# personal files
+Profile.pdf
+images/

@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import blogs from '../data/blogs.json';
+
+const sorted = [...blogs].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+const grouped = sorted.reduce((acc, post) => {
+  const year = post.sortDate.slice(0, 4);
+  if (!acc[year]) acc[year] = [];
+  acc[year].push(post);
+  return acc;
+}, {} as Record<string, typeof sorted>);
+const years = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
+---
+
+<Layout title="Blog & Writing — Jooho Lee" description="Technical articles on AI/ML infrastructure, Kubernetes, and open source by Jooho Lee.">
+  <Header />
+  <main class="px-6 pb-20 pt-28">
+    <div class="mx-auto max-w-5xl">
+      <a href="/" class="text-sm text-text-secondary hover:text-accent transition-colors">&larr; Back to home</a>
+
+      <h1 class="mt-6 text-4xl font-bold text-text">Blog & Writing</h1>
+      <p class="mt-2 text-text-secondary">All technical articles on AI/ML infrastructure, Kubernetes, and open source.</p>
+
+      <div class="mt-10 space-y-10">
+        {years.map((year) => (
+          <div>
+            <h2 class="mb-4 text-lg font-semibold text-text">{year}</h2>
+            <div class="space-y-2">
+              {grouped[year].map((post) => (
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col gap-1 rounded-lg border border-border bg-card-bg px-5 py-3 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div>
+                    <h3 class="text-sm font-medium text-text group-hover:text-accent transition-colors">{post.title}</h3>
+                    <div class="mt-1 flex flex-wrap items-center gap-2">
+                      <span class="text-xs text-text-secondary">{post.platform}</span>
+                      {post.tags.map((tag) => (
+                        <span class="rounded-full bg-badge-bg px-2 py-0.5 text-xs text-badge-text">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <span class="flex-shrink-0 text-xs text-text-secondary">{post.date}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-text-secondary">
+        <a href="https://developers.redhat.com/author/jooho-lee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition-colors">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          Red Hat Developer Blog
+        </a>
+        <a href="https://medium.com/@jhouse0317" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition-colors">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+          Medium
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

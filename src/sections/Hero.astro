@@ -1,0 +1,28 @@
+---
+import site from '../data/site.json';
+---
+
+<section id="hero" class="flex min-h-screen items-center justify-center px-6 pt-20">
+  <div class="mx-auto max-w-5xl text-center">
+    <h1 class="text-4xl font-bold tracking-tight text-text sm:text-5xl md:text-6xl">
+      Hi, I'm <span class="text-accent">{site.author.name}</span>
+    </h1>
+    <p class="mt-4 text-lg text-text-secondary sm:text-xl">
+      {site.author.role} &middot; {site.author.tagline}
+    </p>
+    <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+      <a
+        href="#projects"
+        class="inline-flex items-center rounded-lg bg-accent px-6 py-3 text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+      >
+        View Projects
+      </a>
+      <a
+        href="#talks"
+        class="inline-flex items-center rounded-lg border border-border px-6 py-3 text-sm font-medium text-text hover:bg-bg-secondary transition-colors"
+      >
+        Talks & Speaking
+      </a>
+    </div>
+  </div>
+</section>

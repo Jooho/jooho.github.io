@@ -1,0 +1,22 @@
+[
+  {
+    "category": "Languages",
+    "items": ["Go", "Python", "Java", "Bash"]
+  },
+  {
+    "category": "Kubernetes & Cloud",
+    "items": ["Kubernetes", "OpenShift", "Docker", "Helm", "Kustomize", "Operator SDK"]
+  },
+  {
+    "category": "AI/ML Serving",
+    "items": ["KServe", "vLLM", "Model Mesh", "MLflow", "PyTorch"]
+  },
+  {
+    "category": "Infrastructure & DevOps",
+    "items": ["Terraform", "Ansible", "GitHub Actions", "AWS", "GCP"]
+  },
+  {
+    "category": "Certifications",
+    "items": ["RHCE", "RHCSA", "Red Hat OpenStack Admin", "Red Hat PaaS Expert", "JBoss EAP Admin"]
+  }
+]

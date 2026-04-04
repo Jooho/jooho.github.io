@@ -1,0 +1,40 @@
+---
+import SkillBadge from '../components/SkillBadge.astro';
+import skills from '../data/skills.json';
+---
+
+<section id="skills" class="bg-bg-secondary px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-3xl font-semibold text-text">Skills</h2>
+    <p class="mt-2 text-text-secondary">Technologies and tools I work with.</p>
+
+    <div class="mt-8 space-y-6">
+      {skills.map((category) => (
+        <div>
+          <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-text-secondary">
+            {category.category}
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            {category.items.map((item) => (
+              <SkillBadge name={item} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href="https://www.credly.com/earner/dashboard"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-accent transition-colors"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+        View certifications on Credly
+      </a>
+    </div>
+  </div>
+</section>

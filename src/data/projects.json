@@ -1,0 +1,28 @@
+[
+  {
+    "title": "KServe",
+    "description": "Maintainer of KServe — the unified model inference platform for both predictive and generative AI on Kubernetes. Working on LLMInferenceService, security hardening, and runtime validation.",
+    "tags": ["Python", "Go", "Kubernetes", "AI/ML", "KServe"],
+    "github": "https://github.com/kserve/kserve",
+    "featured": true
+  },
+  {
+    "title": "NFS Provisioner Operator",
+    "description": "Kubernetes operator for automated NFS provisioner deployment and lifecycle management. Manages NFS server instances with dynamic provisioning support.",
+    "tags": ["Go", "Kubernetes", "Operator SDK"],
+    "github": "https://github.com/Jooho/nfs-provisioner-operator",
+    "featured": true
+  },
+  {
+    "title": "OpenShift AI Model Serving",
+    "description": "AI Tech Lead for Model Serving on Red Hat OpenShift AI. Enabling enterprise-grade ML model serving with KServe and vLLM for production environments.",
+    "tags": ["Python", "Go", "OpenShift", "KServe", "vLLM"],
+    "featured": true
+  },
+  {
+    "title": "Smart Card Payment System",
+    "description": "US Patent US8793651 — 'System and method for remote card content management of secure elements using synchronous server-side scripting'. Built CoreSCMS platform at IBM.",
+    "tags": ["Java", "J2EE", "Smart Card", "Patent"],
+    "featured": true
+  }
+]

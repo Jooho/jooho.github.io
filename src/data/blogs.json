@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Protecting your models made easy with Authorino",
+    "date": "Jul 2024",
+    "sortDate": "2024-07",
+    "url": "https://developers.redhat.com/articles/2024/07/22/protecting-your-models-made-easy-authorino",
+    "platform": "Red Hat Developer",
+    "tags": ["KServe", "Auth", "OpenShift AI"]
+  },
+  {
+    "title": "How to install KServe using Open Data Hub",
+    "date": "Jun 2024",
+    "sortDate": "2024-06",
+    "url": "https://developers.redhat.com/articles/2024/06/27/how-install-kserve-using-open-data-hub",
+    "platform": "Red Hat Developer",
+    "tags": ["KServe", "Open Data Hub"]
+  },
+  {
+    "title": "Open source edge detection with OpenCV and Pachyderm",
+    "date": "Jun 2022",
+    "sortDate": "2022-06",
+    "url": "https://developers.redhat.com/articles/2022/06/01/open-source-edge-detection-opencv-and-pachyderm",
+    "platform": "Red Hat Developer",
+    "tags": ["ML", "OpenCV", "Pachyderm"]
+  },
+  {
+    "title": "How to install an open source tool for creating machine learning pipelines",
+    "date": "May 2022",
+    "sortDate": "2022-05",
+    "url": "https://developers.redhat.com/articles/2022/05/05/how-install-open-source-tool-creating-machine-learning-pipelines",
+    "platform": "Red Hat Developer",
+    "tags": ["MLOps", "Pachyderm"]
+  },
+  {
+    "title": "Create and manage local persistent volumes with CodeReady Containers",
+    "date": "Apr 2022",
+    "sortDate": "2022-04-20",
+    "url": "https://developers.redhat.com/articles/2022/04/20/create-and-manage-local-persistent-volumes-codeready-containers",
+    "platform": "Red Hat Developer",
+    "tags": ["Kubernetes", "NFS", "Storage"]
+  },
+  {
+    "title": "Configure CodeReady Containers for AI/ML development",
+    "date": "Apr 2022",
+    "sortDate": "2022-04-06",
+    "url": "https://developers.redhat.com/articles/2022/04/06/configure-codeready-containers-aiml-development",
+    "platform": "Red Hat Developer",
+    "tags": ["AI/ML", "CRC", "Open Data Hub"]
+  },
+  {
+    "title": "Pachyderm with OpenDataHub — End-to-End Installation Guide",
+    "date": "Dec 2021",
+    "sortDate": "2021-12",
+    "url": "https://medium.com/@jhouse0317/pachyderm-with-opendatahub-2-end-to-end-installation-guide-a8983329d663",
+    "platform": "Medium",
+    "tags": ["Pachyderm", "Open Data Hub"]
+  },
+  {
+    "title": "OAuth2 Proxy — Integrated with Keycloak Server",
+    "date": "Dec 2021",
+    "sortDate": "2021-12",
+    "url": "https://medium.com/@jhouse0317/oauth2-proxy-3-integrated-with-keycloak-server-d3491aa39cc1",
+    "platform": "Medium",
+    "tags": ["OAuth2", "Keycloak", "Security"]
+  }
+]

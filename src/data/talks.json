@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Evolving KServe: The Unified Model Inference Platform for Both Predictive and Generative AI",
+    "event": "KubeCon + CloudNativeCon Europe 2026",
+    "date": "Mar 2026",
+    "sortDate": "2026-03",
+    "location": "Amsterdam, Netherlands",
+    "coSpeaker": "Filippe Spolti",
+    "link": "https://kccnceu2026.sched.com/event/2EF54",
+    "type": "conference"
+  },
+  {
+    "title": "KServe and the Next Step for LLM Workloads: LLMInferenceService in Context",
+    "event": "KCD Toronto 2026",
+    "date": "Mar 2026",
+    "sortDate": "2026-03",
+    "location": "Toronto, Canada",
+    "link": "http://www.kcdtoronto.ca/",
+    "type": "conference"
+  },
+  {
+    "title": "KServe Demo: Model Serving, Scale-to-Zero, Canary Deployment on ROSA",
+    "event": "KCD Texas 2023",
+    "date": "2023",
+    "sortDate": "2023-01",
+    "location": "Austin, Texas",
+    "link": "https://github.com/Jooho/jhouse_openshift/tree/master/Presentation-KCD-2023",
+    "type": "conference"
+  },
+  {
+    "title": "Jay's Container History ... and OpenShift 4",
+    "event": "COSKA",
+    "date": "May 2020",
+    "sortDate": "2020-05",
+    "location": "Online",
+    "link": "https://github.com/Jooho/jhouse_openshift/tree/master/Presentation-20200512_coska",
+    "type": "conference"
+  },
+  {
+    "title": "Hello Istio — Introduction to Service Mesh",
+    "event": "Community Talk",
+    "date": "Oct 2018",
+    "sortDate": "2018-10",
+    "location": "",
+    "link": "https://www.slideshare.net/slideshow/hello-istio/119754902",
+    "type": "conference"
+  },
+  {
+    "title": "KCD Texas 2026",
+    "event": "KCD Texas",
+    "date": "May 2026",
+    "sortDate": "2026-05",
+    "location": "Austin, Texas",
+    "type": "upcoming"
+  },
+  {
+    "title": "KCD Toronto 2026",
+    "event": "KCD Toronto",
+    "date": "May 2026",
+    "sortDate": "2026-05",
+    "location": "Toronto, Canada",
+    "link": "http://www.kcdtoronto.ca/",
+    "type": "upcoming"
+  },
+  {
+    "title": "CNCF Toronto Meetup",
+    "event": "CNCF Toronto",
+    "date": "2026",
+    "sortDate": "2026-01",
+    "location": "Toronto, Canada",
+    "link": "https://community.cncf.io/toronto/",
+    "type": "upcoming"
+  }
+]

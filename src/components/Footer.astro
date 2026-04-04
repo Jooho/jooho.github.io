@@ -1,0 +1,11 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-border px-6 py-8">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 text-sm text-text-secondary sm:flex-row">
+    <p>&copy; {year} {site.author.name}</p>
+    <p>Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">Astro</a></p>
+  </div>
+</footer>

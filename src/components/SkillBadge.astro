@@ -1,0 +1,11 @@
+---
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+---
+
+<span class="rounded-full bg-badge-bg px-3 py-1 text-sm font-medium text-badge-text">
+  {name}
+</span>

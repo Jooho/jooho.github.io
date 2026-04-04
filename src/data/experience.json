@@ -1,0 +1,106 @@
+[
+  {
+    "company": "KServe",
+    "role": "Maintainer",
+    "period": "Oct 2025 — Present",
+    "description": "Maintainer of KServe — the unified model inference platform for both predictive and generative AI on Kubernetes.",
+    "highlights": [
+      "Co-presented 'Evolving KServe' at KubeCon + CloudNativeCon Europe 2026",
+      "LLMInferenceService design and implementation",
+      "Security hardening for admission webhooks"
+    ],
+    "type": "opensource"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Principal Software Engineer",
+    "period": "Apr 2023 — Present",
+    "description": "AI Tech Lead for Model Serving on OpenShift AI platform. Building AI/ML serving infrastructure on Kubernetes.",
+    "highlights": [
+      "Leading KServe integration for OpenShift AI",
+      "Speaker at KubeCon EU 2026, KCD Toronto 2026",
+      "Upcoming: KCD Texas 2026, CNCF Toronto Meetup"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Senior Software Engineer",
+    "period": "Jan 2021 — Apr 2023",
+    "description": "AI ecosystem partner enablement on Red Hat OpenShift. Hardware/software accelerator integration (GPUs, FPGAs).",
+    "highlights": [
+      "Partner enablement for AI offerings on OpenShift",
+      "AI ecosystem gap analysis and partner targeting",
+      "Technical demonstrations and presentations"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Senior Technical Account Manager",
+    "period": "May 2017 — Jan 2021",
+    "description": "Strategic Customer Engagement (SCE) team. Personalized support and architectural guidance for enterprise cloud solutions.",
+    "highlights": [
+      "Dedicated engagement for enterprise customers",
+      "Architectural guidance for Red Hat cloud portfolio",
+      "FY17 Consulting Top Gun Award"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Senior Consultant",
+    "period": "Jan 2016 — Apr 2017",
+    "description": "Subject matter expert for enterprise OpenShift deployments. System architecture design and open source solution delivery.",
+    "highlights": [
+      "OpenShift Container Platform deployments (US Court, Florida Blue, Experian Health)",
+      "FY16 Best Contributor Korea"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Senior Technical Support Engineer",
+    "period": "Jun 2015 — Dec 2015",
+    "description": "Specialist for emerging products including OpenShift and OpenStack. Led junior engineers and provided deep technical support.",
+    "highlights": [
+      "OpenShift and OpenStack specialist",
+      "Junior engineer mentoring"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "Red Hat",
+    "role": "Technical Support Engineer",
+    "period": "Jan 2013 — May 2015",
+    "description": "Middleware products support — Apache, JBoss, Infinispan, RHQ.",
+    "highlights": [
+      "RHCE, RHCSA, Red Hat OpenStack Admin certifications",
+      "JBoss EAP, Red Hat PaaS Expert certifications"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "IBM",
+    "role": "Software Developer",
+    "period": "Aug 2009 — Dec 2012",
+    "description": "Smart card life cycle management system development. J2EE, Java, JavaScript.",
+    "highlights": [
+      "US Patent US8793651 — Smart card payment system",
+      "CoreSCMS platform for SberBank Russia",
+      "Extra Miles Award"
+    ],
+    "type": "work"
+  },
+  {
+    "company": "IT PLUS",
+    "role": "Software Engineer",
+    "period": "Oct 2007 — Aug 2009",
+    "description": "WebLogic technical support and Jennifer APM tool technical support.",
+    "highlights": [
+      "BEA WebLogic Server support",
+      "Jennifer APM monitoring tool support"
+    ],
+    "type": "work"
+  }
+]

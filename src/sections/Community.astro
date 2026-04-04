@@ -1,0 +1,122 @@
+---
+const roles = [
+  {
+    project: "KServe",
+    role: "Maintainer",
+    org: "CNCF / LF AI & Data",
+    since: "Oct 2025",
+    link: "https://github.com/kserve/kserve",
+    description: "Unified model inference platform for predictive and generative AI on Kubernetes",
+  },
+  {
+    project: "OpenShift AI",
+    role: "AI Tech Lead — Model Serving",
+    org: "Red Hat",
+    since: "Apr 2023",
+    description: "Leading AI/ML model serving infrastructure on OpenShift",
+  },
+];
+
+const awards = [
+  {
+    title: "Speaker: KubeCon + CloudNativeCon Europe 2026",
+    issuer: "CNCF",
+    year: "2026",
+    link: "https://www.credly.com/badges/4f2bb957-51c1-4c79-bb78-30287379ea1d",
+  },
+  {
+    title: "Extra Miles Award",
+    issuer: "Red Hat GCS Atlantic",
+    year: "2019",
+  },
+  {
+    title: "FY17 1Q Consulting Top Gun Award",
+    issuer: "Red Hat",
+    year: "2017",
+  },
+  {
+    title: "FY16 Best Contributor Korea",
+    issuer: "Red Hat",
+    year: "2015",
+  },
+];
+
+const education = {
+  school: "Yonsei University (연세대학교)",
+  degree: "Bachelor's degree, Computer Science",
+  period: "2000 — 2004",
+};
+
+const patent = {
+  title: "System and method for remote card content management of secure elements using synchronous server-side scripting",
+  number: "US8793651",
+  year: "2012",
+};
+---
+
+<section id="community" class="px-6 py-20">
+  <div class="mx-auto max-w-5xl">
+    <h2 class="text-3xl font-semibold text-text">Community & Recognition</h2>
+
+    <!-- Leadership Roles -->
+    <div class="mt-8">
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-text-secondary">Open Source Leadership</h3>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {roles.map((r) => (
+          <div class="rounded-xl border border-border bg-card-bg p-5">
+            <div class="flex items-center gap-2">
+              <h4 class="font-semibold text-text">
+                {r.link ? (
+                  <a href={r.link} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">{r.project}</a>
+                ) : r.project}
+              </h4>
+              <span class="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">{r.role}</span>
+            </div>
+            <p class="mt-1 text-sm text-text-secondary">{r.org} · Since {r.since}</p>
+            <p class="mt-2 text-sm text-text-secondary">{r.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <div class="mt-10">
+      <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-text-secondary">Awards & Recognition</h3>
+      <div class="space-y-3">
+        {awards.map((a) => (
+          <div class="flex items-center justify-between rounded-lg border border-border bg-card-bg px-5 py-3">
+            <div>
+              {a.link ? (
+                <a href={a.link} target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-text hover:text-accent transition-colors">{a.title}</a>
+              ) : (
+                <span class="text-sm font-medium text-text">{a.title}</span>
+              )}
+              <p class="text-xs text-text-secondary">{a.issuer}</p>
+            </div>
+            <span class="flex-shrink-0 text-sm text-text-secondary">{a.year}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Education & Patent -->
+    <div class="mt-10 grid gap-4 sm:grid-cols-2">
+      <div>
+        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-text-secondary">Education</h3>
+        <div class="rounded-xl border border-border bg-card-bg p-5">
+          <h4 class="font-semibold text-text">{education.school}</h4>
+          <p class="mt-1 text-sm text-text-secondary">{education.degree}</p>
+          <p class="text-sm text-text-secondary">{education.period}</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="mb-4 text-sm font-semibold uppercase tracking-wider text-text-secondary">Patent</h3>
+        <div class="rounded-xl border border-border bg-card-bg p-5">
+          <h4 class="text-sm font-semibold text-text">{patent.number}</h4>
+          <p class="mt-1 text-sm text-text-secondary">{patent.title}</p>
+          <p class="text-sm text-text-secondary">{patent.year}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
