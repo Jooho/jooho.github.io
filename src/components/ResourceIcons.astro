@@ -1,0 +1,66 @@
+---
+// Small icon links shown next to a talk title, one per resource.
+// Renders nothing when there are no resources, so titles without materials stay clean.
+// Each resource: { label, url }
+//  - url ending in a file extension (pdf/pptx/ppt/key/zip) -> download from repo (public/)
+//  - http(s) url -> external link (new tab)
+//  - other (internal path) -> same-tab link
+// Icon is chosen from the label (slides / video / demo / blog / generic link).
+const { resources = [] } = Astro.props;
+
+function kind(label = '') {
+  const l = label.toLowerCase();
+  if (/slide|ppt|pdf|deck/.test(l)) return 'slides';
+  if (/video|youtube|record|talk/.test(l)) return 'video';
+  if (/demo|repo|code|github|source/.test(l)) return 'code';
+  if (/blog|article|post|write|doc/.test(l)) return 'blog';
+  return 'link';
+}
+
+const linkCls = 'text-text-secondary hover:text-accent transition-colors';
+const svg = 'h-5 w-5';
+---
+{resources.length > 0 && (
+  <span class="ml-2 inline-flex items-center gap-2 align-middle">
+    {resources.map((r) => {
+      const isFile = /\.(pdf|pptx?|key|zip)$/i.test(r.url);
+      const isExternal = r.url.startsWith('http');
+      const attrs = isFile
+        ? { download: true }
+        : isExternal
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {};
+      const k = kind(r.label);
+      return (
+        <a href={r.url} {...attrs} class={linkCls} title={r.label} aria-label={r.label}>
+          {k === 'slides' && (
+            <svg class={svg} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M4 4v10a1 1 0 001 1h14a1 1 0 001-1V4M12 15v4m0 0l-3 2m3-2l3 2" />
+            </svg>
+          )}
+          {k === 'video' && (
+            <svg class={svg} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 9l5 3-5 3V9z" />
+            </svg>
+          )}
+          {k === 'code' && (
+            <svg class={svg} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          )}
+          {k === 'blog' && (
+            <svg class={svg} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          )}
+          {k === 'link' && (
+            <svg class={svg} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          )}
+        </a>
+      );
+    })}
+  </span>
+)}

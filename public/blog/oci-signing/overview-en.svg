@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 150" role="img" aria-label="The big picture: build and push, sign, verify, then pin the digest and run">
+  <defs>
+    <marker id="arwe" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke-width="1.5">
+    <rect x="10"  y="34" width="165" height="58" rx="8" stroke="#64748b"/>
+    <rect x="205" y="34" width="165" height="58" rx="8" stroke="#3b82f6"/>
+    <rect x="400" y="34" width="165" height="58" rx="8" stroke="#3b82f6"/>
+    <rect x="595" y="34" width="175" height="58" rx="8" stroke="#64748b"/>
+  </g>
+  <g stroke="#64748b" stroke-width="1.5" marker-end="url(#arwe)">
+    <line x1="176" y1="63" x2="203" y2="63"/>
+    <line x1="371" y1="63" x2="398" y2="63"/>
+    <line x1="566" y1="63" x2="593" y2="63"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" text-anchor="middle">
+    <text x="92"  y="60" fill="#64748b">Build image</text>
+    <text x="92"  y="78" fill="#64748b">&amp; push to registry</text>
+    <text x="287" y="60" fill="#3b82f6">Sign</text>
+    <text x="287" y="78" fill="#3b82f6">after build, by digest</text>
+    <text x="482" y="60" fill="#3b82f6">Verify</text>
+    <text x="482" y="78" fill="#3b82f6">right before use</text>
+    <text x="682" y="60" fill="#64748b">Pin digest,</text>
+    <text x="682" y="78" fill="#64748b">then mount / run</text>
+  </g>
+  <text x="390" y="122" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#94a3b8">Stamp it when you make it (sign); check the stamp before you use it (verify).</text>
+</svg>

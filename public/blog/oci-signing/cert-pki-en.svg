@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-label="cert mode PKI: a self-signed Issuer bootstraps a CA, the CA Issuer issues the signing leaf, its Secret is used to sign, and ca.crt is used to verify">
+  <defs>
+    <marker id="pke" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker>
+  </defs>
+  <g font-family="sans-serif">
+    <g fill="none" stroke="#64748b" stroke-width="1.5">
+      <rect x="8"   y="24" width="150" height="52" rx="8"/>
+      <rect x="205" y="24" width="170" height="52" rx="8"/>
+      <rect x="422" y="24" width="150" height="52" rx="8"/>
+      <rect x="620" y="24" width="152" height="52" rx="8" stroke="#3b82f6"/>
+    </g>
+    <g stroke="#64748b" stroke-width="1.5" marker-end="url(#pke)">
+      <line x1="158" y1="50" x2="203" y2="50"/>
+      <line x1="375" y1="50" x2="420" y2="50"/>
+      <line x1="572" y1="50" x2="618" y2="50"/>
+    </g>
+    <g font-size="12.5" text-anchor="middle">
+      <text x="83"  y="46" fill="#64748b">self-signed</text>
+      <text x="83"  y="63" fill="#64748b">Issuer</text>
+      <text x="290" y="46" fill="#64748b">CA certificate</text>
+      <text x="290" y="63" fill="#64748b">(isCA: true)</text>
+      <text x="497" y="46" fill="#64748b">CA Issuer</text>
+      <text x="497" y="63" fill="#64748b">(uses that CA)</text>
+      <text x="696" y="46" fill="#3b82f6">signer leaf</text>
+      <text x="696" y="63" fill="#3b82f6">carries SAN identity</text>
+    </g>
+    <g font-size="11" text-anchor="middle" fill="#94a3b8">
+      <text x="180" y="40">issues</text>
+      <text x="397" y="40">backs</text>
+      <text x="595" y="40">issues</text>
+    </g>
+
+    <line x1="696" y1="76" x2="696" y2="112" stroke="#64748b" stroke-width="1.5" marker-end="url(#pke)"/>
+    <rect x="430" y="114" width="342" height="56" rx="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="444" y="136" font-size="12.5" fill="#3b82f6">kernelcache-signer Secret</text>
+    <text x="444" y="156" font-size="12" fill="#94a3b8">tls.key  ·  tls.crt (leaf)  ·  ca.crt</text>
+
+    <line x1="500" y1="170" x2="470" y2="204" stroke="#64748b" stroke-width="1.5" marker-end="url(#pke)"/>
+    <line x1="700" y1="170" x2="720" y2="204" stroke="#64748b" stroke-width="1.5" marker-end="url(#pke)"/>
+    <rect x="120" y="206" width="360" height="64" rx="8" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="134" y="228" font-size="12.5" fill="#64748b">Sign - in the controller</text>
+    <text x="134" y="247" font-size="12" fill="#94a3b8">sign with tls.key, attach tls.crt / ca.crt</text>
+    <text x="134" y="264" font-size="11" fill="#94a3b8">private key - never expose to workloads</text>
+    <rect x="500" y="206" width="272" height="64" rx="8" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="514" y="228" font-size="12.5" fill="#64748b">Verify - right before use</text>
+    <text x="514" y="247" font-size="12" fill="#94a3b8">only needs ca.crt</text>
+    <text x="514" y="264" font-size="11" fill="#94a3b8">public info (can be a ConfigMap)</text>
+  </g>
+</svg>

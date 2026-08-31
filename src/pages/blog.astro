@@ -3,6 +3,33 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import blogs from '../data/blogs.json';
+import seriesData from '../data/series.json';
+import { getCollection } from 'astro:content';
+
+const allBlog = await getCollection('blog', ({ data }) => !data.draft);
+const koKeys = new Set(
+  allBlog.filter((p) => p.data.lang === 'ko').map((p) => p.data.translationKey ?? p.id)
+);
+const nativePosts = allBlog
+  .filter((p) => p.data.lang !== 'ko')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const hasKo = (p) => koKeys.has(p.data.translationKey ?? p.id);
+const fmtDate = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+// Series kicker (e.g. "OCI Image Signing - Part 1") shown above each series post title.
+const seriesInfo = (post) => {
+  const conf = post.data.series ? (seriesData as Record<string, any>)[post.data.series] : null;
+  if (!conf) return null;
+  const title = conf.title?.en ?? post.data.series;
+  const total = (conf.parts ?? []).filter((p) => !p.hub).length;
+  let n = 0;
+  for (const p of conf.parts ?? []) {
+    const num = p.hub ? null : ++n;
+    if (p.id && p.id === post.id) return { title, part: p.hub ? 'Overview' : `${num}/${total}` };
+  }
+  return { title, part: null };
+};
+const nativeWithSeries = nativePosts.map((post) => ({ post, series: seriesInfo(post) }));
 
 const sorted = [...blogs].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
 const grouped = sorted.reduce((acc, post) => {
@@ -23,7 +50,39 @@ const years = Object.keys(grouped).sort((a, b) => b.localeCompare(a));
       <h1 class="mt-6 text-4xl font-bold text-text">Blog & Writing</h1>
       <p class="mt-2 text-text-secondary">All technical articles on AI/ML infrastructure, Kubernetes, and open source.</p>
 
-      <div class="mt-10 space-y-10">
+      {nativePosts.length > 0 && (
+        <div class="mt-10">
+          <h2 class="mb-4 text-lg font-semibold text-text">Posts on this site</h2>
+          <div class="space-y-2">
+            {nativeWithSeries.map(({ post, series }) => (
+              <a
+                href={`/blog/${post.id}`}
+                class="group flex flex-col gap-1 rounded-lg border border-border bg-card-bg px-5 py-3 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  {series && (
+                    <p class="text-xs font-semibold uppercase tracking-wide text-accent">
+                      {series.title}{series.part ? ` - ${series.part}` : ''}
+                    </p>
+                  )}
+                  <h3 class="text-sm font-medium text-text group-hover:text-accent transition-colors">{post.data.title}</h3>
+                  <div class="mt-1 flex flex-wrap items-center gap-2">
+                    <span title="Available in English" class="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">EN</span>
+                    {hasKo(post) && <span title="Available in Korean" class="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">KO</span>}
+                    {post.data.tags.map((tag) => (
+                      <span class="rounded-full bg-badge-bg px-2 py-0.5 text-xs text-badge-text">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <span class="flex-shrink-0 text-xs text-text-secondary">{fmtDate(post.data.pubDate)}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <h2 class="mt-12 mb-1 text-lg font-semibold text-text">Elsewhere</h2>
+      <div class="mt-4 space-y-10">
         {years.map((year) => (
           <div>
             <h2 class="mb-4 text-lg font-semibold text-text">{year}</h2>

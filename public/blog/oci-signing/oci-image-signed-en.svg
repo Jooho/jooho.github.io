@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" role="img" aria-label="A signed image: the original image is untouched, and a separate signature artifact vouching for its digest is stored alongside it in the registry">
+  <defs>
+    <marker id="arwe2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 z" fill="#3b82f6"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif">
+    <rect x="12" y="60" width="220" height="120" rx="10" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="24" y="52" font-size="13" fill="#64748b">OCI image (unchanged)</text>
+    <text x="28" y="92" font-size="12" fill="#94a3b8">manifest + config + layers</text>
+    <text x="28" y="150" font-size="13" fill="#64748b">digest</text>
+    <text x="28" y="168" font-size="12" fill="#64748b">sha256:ab12ef...</text>
+
+    <line x1="232" y1="120" x2="330" y2="120" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arwe2)"/>
+    <text x="281" y="112" font-size="12" text-anchor="middle" fill="#3b82f6">vouches for</text>
+    <text x="281" y="136" font-size="12" text-anchor="middle" fill="#3b82f6">this digest</text>
+
+    <rect x="334" y="40" width="272" height="160" rx="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="346" y="32" font-size="13" fill="#3b82f6">Signature artifact  (sha256-ab12ef....sig)</text>
+    <rect x="350" y="52" width="240" height="40" rx="6" fill="none" stroke="#3b82f6"/>
+    <text x="360" y="70" font-size="12" fill="#3b82f6">payload</text>
+    <text x="360" y="86" font-size="11" fill="#94a3b8">docker-manifest-digest: sha256:ab12ef...</text>
+    <rect x="350" y="100" width="240" height="34" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="360" y="121" font-size="12" fill="#94a3b8">signature (payload signed w/ private key)</text>
+    <rect x="350" y="142" width="240" height="46" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="360" y="162" font-size="12" fill="#94a3b8">signer certificate / chain</text>
+    <text x="360" y="179" font-size="11" fill="#94a3b8">(depends on mode - later)</text>
+  </g>
+</svg>

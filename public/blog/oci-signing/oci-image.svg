@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 250" role="img" aria-label="OCI 이미지 구조: manifest가 config와 layer들을 가리키고, 전체는 sha256 digest로 식별된다">
+  <g font-family="sans-serif">
+    <!-- outer image box -->
+    <rect x="12" y="24" width="300" height="214" rx="10" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="24" y="18" font-size="13" fill="#64748b">OCI 이미지</text>
+
+    <!-- manifest -->
+    <rect x="30" y="40" width="264" height="36" rx="6" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="42" y="63" font-size="13" fill="#64748b">manifest (이미지 목차, JSON)</text>
+
+    <!-- config -->
+    <rect x="30" y="86" width="264" height="30" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="42" y="106" font-size="12" fill="#94a3b8">config (실행 설정)</text>
+
+    <!-- layers -->
+    <rect x="30" y="122" width="264" height="28" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="42" y="141" font-size="12" fill="#94a3b8">layer 0  (파일들, tar.gz)</text>
+    <rect x="30" y="154" width="264" height="28" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="42" y="173" font-size="12" fill="#94a3b8">layer 1</text>
+    <rect x="30" y="186" width="264" height="28" rx="6" fill="none" stroke="#94a3b8"/>
+    <text x="42" y="205" font-size="12" fill="#94a3b8">layer 2</text>
+
+    <!-- digest pointer -->
+    <line x1="312" y1="131" x2="352" y2="131" stroke="#64748b" stroke-width="1.5"/>
+    <text x="360" y="120" font-size="13" fill="#64748b">sha256:ab12ef...</text>
+    <text x="360" y="139" font-size="12" fill="#94a3b8">= 이 이미지의 정체성 (digest)</text>
+    <text x="360" y="157" font-size="12" fill="#94a3b8">내용이 한 비트만 바뀌어도</text>
+    <text x="360" y="173" font-size="12" fill="#94a3b8">이 값이 바뀐다</text>
+  </g>
+</svg>

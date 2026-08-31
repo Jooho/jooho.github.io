@@ -1,0 +1,22 @@
+{
+  "OCI Image Signing": {
+    "title": { "en": "OCI Image Signing", "ko": "OCI 이미지 서명" },
+    "parts": [
+      {
+        "id": "oci-image-signing-overview",
+        "hub": true,
+        "label": { "en": "Overview - the whole picture", "ko": "개요 - 전체 그림" }
+      },
+      {
+        "id": "oci-signing-cert-mode",
+        "label": { "en": "Cert Mode - self-managed PKI", "ko": "Cert 모드 - 자체 PKI" }
+      },
+      {
+        "label": { "en": "Keyless Mode - Sigstore", "ko": "Keyless 모드 - Sigstore" }
+      },
+      {
+        "label": { "en": "Kyverno Mode - admission policy", "ko": "Kyverno 모드 - admission 정책" }
+      }
+    ]
+  }
+}
