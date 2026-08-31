@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import SeriesNav from '../../components/SeriesNav.astro';
+import seriesData from '../../data/series.json';
+
+export async function getStaticPaths() {
+  const keyOf = (p) => p.data.translationKey ?? p.id;
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  // URLs are based on the English post id; a Korean page lives at <english-id>/ko.
+  // translationKey is only used to pair the two languages.
+  const enIdByKey = new Map(
+    posts.filter((p) => p.data.lang !== 'ko').map((p) => [keyOf(p), p.id])
+  );
+  return posts.map((post) => {
+    const base = post.data.lang === 'ko' ? (enIdByKey.get(keyOf(post)) ?? post.id) : post.id;
+    const slug = post.data.lang === 'ko' ? `${base}/ko` : base;
+    return { params: { slug }, props: { post, base } };
+  });
+}
+
+const { post, base } = Astro.props;
+const isKo = post.data.lang === 'ko';
+const keyOf = (p) => p.data.translationKey ?? p.id;
+
+// Pair by translationKey to show a language toggle.
+const all = await getCollection('blog', ({ data }) => !data.draft);
+const other = all.find((p) => keyOf(p) === keyOf(post) && p.data.lang !== post.data.lang);
+const toggleHref = other ? (isKo ? `/blog/${base}` : `/blog/${base}/ko`) : null;
+const toggleLabel = isKo ? 'English' : '한국어';
+
+// Series eyebrow above the title: "OCI Image Signing - Overview" / "... - Part 1".
+const seriesConf = post.data.series ? (seriesData as Record<string, any>)[post.data.series] : null;
+let seriesKicker: string | null = null;
+if (seriesConf) {
+  const seriesTitle = seriesConf.title?.[post.data.lang] ?? post.data.series;
+  const total = (seriesConf.parts ?? []).filter((p: any) => !p.hub).length;
+  let n = 0;
+  for (const p of seriesConf.parts ?? []) {
+    const num = p.hub ? null : ++n;
+    if (p.id && p.id === base) {
+      const partLabel = p.hub
+        ? (isKo ? '개요' : 'Overview')
+        : `${num}/${total}`;
+      seriesKicker = `${seriesTitle} - ${partLabel}`;
+      break;
+    }
+  }
+}
+
+const { Content } = await render(post);
+const dateStr = post.data.pubDate.toLocaleDateString(isKo ? 'ko-KR' : 'en-US', {
+  year: 'numeric', month: 'short', day: 'numeric',
+});
+---
+
+<Layout title={`${post.data.title} — Jooho Lee`} description={post.data.description}>
+  <Header />
+  <main class="px-6 pb-20 pt-28">
+    <article class="mx-auto max-w-3xl">
+      <div class="flex items-center justify-between gap-4">
+        <a href="/blog" class="text-sm text-text-secondary hover:text-accent transition-colors">&larr; Back to blog</a>
+        {toggleHref && (
+          <a href={toggleHref} class="rounded-full border border-border px-3 py-1 text-xs text-text-secondary transition-colors hover:text-accent hover:border-accent">
+            {toggleLabel}
+          </a>
+        )}
+      </div>
+
+      {seriesKicker && (
+        <p class="mt-6 text-sm font-semibold uppercase tracking-wide text-accent">{seriesKicker}</p>
+      )}
+      <h1 class:list={["text-4xl font-bold text-text", seriesKicker ? "mt-2" : "mt-6"]}>{post.data.title}</h1>
+      <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-text-secondary">
+        <span>{dateStr}</span>
+        {post.data.tags.map((t) => (
+          <span class="rounded-full bg-badge-bg px-2 py-0.5 text-xs text-badge-text">{t}</span>
+        ))}
+      </div>
+
+      {post.data.series && (
+        <div class="mt-8">
+          <SeriesNav series={post.data.series} lang={post.data.lang} currentId={base} />
+        </div>
+      )}
+
+      <div class="prose-post mt-8">
+        <Content />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .prose-post { color: var(--color-text); line-height: 1.75; }
+  .prose-post > * + * { margin-top: 1rem; }
+  .prose-post h2 { font-size: 1.6rem; font-weight: 700; margin-top: 2.2rem; margin-bottom: .6rem; color: var(--color-text); }
+  .prose-post h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.6rem; margin-bottom: .4rem; color: var(--color-text); }
+  .prose-post h4 { font-size: 1.05rem; font-weight: 600; margin-top: 1.2rem; color: var(--color-text); }
+  .prose-post a { color: var(--color-accent); text-decoration: underline; }
+  .prose-post ul, .prose-post ol { padding-left: 1.4rem; }
+  .prose-post ul { list-style: disc; }
+  .prose-post ol { list-style: decimal; }
+  .prose-post li { margin-top: .3rem; }
+  .prose-post code { background: var(--color-badge-bg); color: var(--color-badge-text); padding: .1rem .35rem; border-radius: .3rem; font-size: .88em; }
+  .prose-post pre { border: 1px solid var(--color-border); border-radius: .6rem; padding: 1rem; overflow-x: auto; }
+  .prose-post pre code { background: none; padding: 0; font-size: .85em; }
+  .prose-post table { width: 100%; border-collapse: collapse; font-size: .9rem; display: block; overflow-x: auto; }
+  .prose-post th, .prose-post td { border: 1px solid var(--color-border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  .prose-post th { background: var(--color-bg-secondary); }
+  .prose-post blockquote { border-left: 3px solid var(--color-accent); padding-left: 1rem; color: var(--color-text-secondary); }
+  .prose-post strong { color: var(--color-text); font-weight: 700; }
+  .prose-post img { max-width: 100%; height: auto; display: block; margin: 1.5rem auto; }
+</style>

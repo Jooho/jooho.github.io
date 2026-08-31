@@ -1,9 +1,41 @@
 ---
 import blogs from '../data/blogs.json';
+import seriesData from '../data/series.json';
+import { getCollection } from 'astro:content';
 
-const sorted = [...blogs].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
-const recent = sorted.slice(0, 3);
-const hasMore = sorted.length > 3;
+// Series kicker (e.g. "OCI Image Signing - 1/3" / "... - Overview") for series posts.
+const seriesLabelOf = (p) => {
+  const conf = p.data.series ? (seriesData as Record<string, any>)[p.data.series] : null;
+  if (!conf) return null;
+  const title = conf.title?.en ?? p.data.series;
+  const total = (conf.parts ?? []).filter((x) => !x.hub).length;
+  let n = 0;
+  for (const part of conf.parts ?? []) {
+    const num = part.hub ? null : ++n;
+    if (part.id && part.id === p.id) return `${title} - ${part.hub ? 'Overview' : `${num}/${total}`}`;
+  }
+  return title;
+};
+
+const allBlog = await getCollection('blog', ({ data }) => !data.draft);
+const koKeys = new Set(allBlog.filter((p) => p.data.lang === 'ko').map((p) => p.data.translationKey ?? p.id));
+const native = allBlog.filter((p) => p.data.lang !== 'ko').map((p) => ({
+  title: p.data.title,
+  url: `/blog/${p.id}`,
+  platform: p.data.series ? null : 'This site',
+  seriesLabel: seriesLabelOf(p),
+  date: p.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+  sortDate: p.data.pubDate.toISOString().slice(0, 10),
+  tags: p.data.tags,
+  hasKo: koKeys.has(p.data.translationKey ?? p.id),
+  internal: true,
+}));
+const external = blogs.map((b) => ({ ...b, internal: false }));
+
+const sorted = [...native, ...external].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+const recent = sorted.slice(0, 6);
+const total = sorted.length;
+const hasMore = total > 3;
 ---
 
 <section id="blog" class="bg-bg-secondary px-6 py-20">
@@ -15,14 +47,18 @@ const hasMore = sorted.length > 3;
       {recent.map((post) => (
         <a
           href={post.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(post.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
           class="group flex flex-col gap-1 rounded-lg border border-border bg-card-bg px-5 py-3 transition-colors hover:border-accent sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
+            {post.seriesLabel && (
+              <p class="text-xs font-semibold uppercase tracking-wide text-accent">{post.seriesLabel}</p>
+            )}
             <h4 class="text-sm font-medium text-text group-hover:text-accent transition-colors">{post.title}</h4>
             <div class="mt-1 flex flex-wrap items-center gap-2">
-              <span class="text-xs text-text-secondary">{post.platform}</span>
+              {post.internal && <span class="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">EN</span>}
+              {post.internal && post.hasKo && <span class="rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">KO</span>}
+              {post.platform && <span class="text-xs text-text-secondary">{post.platform}</span>}
               {post.tags.map((tag) => (
                 <span class="rounded-full bg-badge-bg px-2 py-0.5 text-xs text-badge-text">{tag}</span>
               ))}
@@ -36,7 +72,7 @@ const hasMore = sorted.length > 3;
     <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-text-secondary">
       {hasMore && (
         <a href="/blog" class="inline-flex items-center gap-2 hover:text-accent transition-colors">
-          View all {sorted.length} articles &rarr;
+          View all {total} articles &rarr;
         </a>
       )}
       <a href="https://developers.redhat.com/author/jooho-lee" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-accent transition-colors">

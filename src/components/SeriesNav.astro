@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import seriesData from '../data/series.json';
+
+// Props: series name, current language, and the current post's English base id.
+const { series, lang = 'en', currentId } = Astro.props;
+
+const conf = (seriesData as Record<string, any>)[series];
+const parts = conf?.parts ?? [];
+const seriesTitle = conf?.title?.[lang] ?? series;
+
+// Figure out which published parts have a Korean translation, so ko links stay valid.
+const keyOf = (p: any) => p.data.translationKey ?? p.id;
+const all = await getCollection('blog', ({ data }) => !data.draft);
+const keyByEnId = new Map(all.filter((p) => p.data.lang !== 'ko').map((p) => [p.id, keyOf(p)]));
+const koKeys = new Set(all.filter((p) => p.data.lang === 'ko').map(keyOf));
+const hasKo = (enId: string) => {
+  const k = keyByEnId.get(enId);
+  return k ? koKeys.has(k) : false;
+};
+
+const t = {
+  label: lang === 'ko' ? '시리즈' : 'Series',
+  here: lang === 'ko' ? '지금 보는 글' : 'you are here',
+  soon: lang === 'ko' ? '작성 예정' : 'coming soon',
+};
+
+let counter = 0;
+const rows = parts.map((p: any) => {
+  const num = p.hub ? null : ++counter;
+  const label = p.label?.[lang] ?? p.label?.en ?? '';
+  const isCurrent = !!p.id && p.id === currentId;
+  const href = !p.id
+    ? null
+    : lang === 'ko' && hasKo(p.id)
+      ? `/blog/${p.id}/ko`
+      : `/blog/${p.id}`;
+  const status = !p.id ? 'soon' : isCurrent ? 'current' : 'link';
+  return { num, label, href, status, hub: !!p.hub };
+});
+---
+
+{parts.length > 0 && (
+  <nav class="mb-8 rounded-xl border border-border bg-bg-secondary p-4" aria-label={`${t.label}: ${seriesTitle}`}>
+    <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+      {t.label} &middot; {seriesTitle}
+    </p>
+    <ol class="space-y-1.5">
+      {rows.map((r) => (
+        <li class="flex items-center gap-3">
+          <span
+            class:list={[
+              'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
+              r.status === 'current'
+                ? 'bg-accent text-white'
+                : r.hub
+                  ? 'border border-accent text-accent'
+                  : 'border border-border text-text-secondary',
+            ]}
+          >
+            {r.hub ? '\u2302' : r.num}
+          </span>
+
+          {r.status === 'current' ? (
+            <span class="text-sm font-semibold text-text">
+              {r.label}
+              <span class="ml-2 rounded-full bg-badge-bg px-2 py-0.5 text-[10px] font-medium text-badge-text">
+                {t.here}
+              </span>
+            </span>
+          ) : r.status === 'soon' ? (
+            <span class="text-sm text-text-secondary/70">
+              {r.label}
+              <span class="ml-1 text-xs">({t.soon})</span>
+            </span>
+          ) : (
+            <a href={r.href} class="text-sm text-text-secondary transition-colors hover:text-accent">
+              {r.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
